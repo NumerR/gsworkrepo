@@ -1068,6 +1068,49 @@ tr.row-exit {
     animation-delay: .12s;
 }
 
+/* ============================================================
+   Статистика: две карточки с графиками
+   ============================================================ */
+
+.stats-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    align-items: start;
+    gap: 1.5rem;
+}
+
+.stats-card {
+    display: grid;
+    align-content: start;
+    gap: .5rem;
+}
+
+.card-subtitle {
+    margin: 0 0 .5rem;
+    color: var(--on-surface-variant);
+    font-size: .875rem;
+}
+
+/* Контейнер графика: фиксированная высота, иначе Chart.js не может
+   посчитать размер canvas и рисует пустой график */
+.chart-box {
+    position: relative;
+    height: 340px;
+}
+
+.chart-empty {
+    margin: 0;
+    padding: 4rem 1rem;
+    text-align: center;
+    color: var(--on-surface-variant);
+    font-size: .875rem;
+}
+
+/* Атрибут hidden должен побеждать display из правил выше */
+[hidden] {
+    display: none !important;
+}
+
 /* Адаптивность */
 @media (max-width: 900px) {
     .hero,
@@ -1078,6 +1121,18 @@ tr.row-exit {
     .expenses-form {
         position: static;
         order: -1;
+    }
+
+    /* Подписи пунктов меню убираем раньше: с пунктом «Статистика» шапка
+       перестаёт помещаться на экранах уже 900px и появляется прокрутка вбок */
+    .nav-label {
+        display: none;
+    }
+
+    .nav-link {
+        width: 48px;
+        padding: 0;
+        justify-content: center;
     }
 }
 

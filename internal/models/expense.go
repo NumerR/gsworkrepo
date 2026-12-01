@@ -2,8 +2,6 @@ package models
 
 import (
 	"fmt"
-	"strconv"
-	"strings"
 	"time"
 )
 
@@ -35,17 +33,7 @@ func (e Expense) AmountInput() string {
 
 // AmountText — сумма для отображения: "1 234,50 ₽".
 func (e Expense) AmountText() string {
-	rub := strconv.FormatInt(e.Amount/100, 10)
-
-	var b strings.Builder
-	for i, digit := range rub {
-		if i > 0 && (len(rub)-i)%3 == 0 {
-			b.WriteRune('\u00a0')
-		}
-		b.WriteRune(digit)
-	}
-
-	return fmt.Sprintf("%s,%02d\u00a0₽", b.String(), e.Amount%100)
+	return formatAmount(e.Amount)
 }
 
 // DateText — дата для отображения: "24.10.2026".

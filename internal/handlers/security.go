@@ -123,9 +123,10 @@ func setSecurityHeaders(w http.ResponseWriter, secure bool) {
 // cspPolicy собран под то, что реально грузит страница: свои скрипты и стили,
 // Google Fonts, data: для шеврона select из CSS. 'unsafe-inline' отсутствует
 // специально — инлайновый скрипт темы вынесен в /static/js/theme.js.
-// При подключении Chart.js (этап 6) CDN нужно будет добавить в script-src.
+// Chart.js подключается с CDN, поэтому jsdelivr.net разрешён в script-src;
+// целостность файла дополнительно проверяется атрибутом integrity в шаблоне.
 const cspPolicy = "default-src 'self'; " +
-	"script-src 'self'; " +
+	"script-src 'self' https://cdn.jsdelivr.net; " +
 	"style-src 'self' https://fonts.googleapis.com; " +
 	"font-src 'self' https://fonts.gstatic.com; " +
 	"img-src 'self' data:; " +

@@ -1,0 +1,79 @@
+{{define "content"}}
+
+<h1 class="page-title">Статистика</h1>
+
+<form method="GET" action="/stats" class="card filters">
+
+    <div class="field">
+        <input id="stats-from" type="date" name="from" value="{{.Stats.From}}">
+        <label for="stats-from">Дата от</label>
+    </div>
+
+    <div class="field">
+        <input id="stats-to" type="date" name="to" value="{{.Stats.To}}">
+        <label for="stats-to">Дата до</label>
+    </div>
+
+    <div class="field">
+        <select id="stats-year" name="year">
+            {{range .Stats.Years}}
+            <option value="{{.}}" {{if eq $.Stats.Year .}}selected{{end}}>{{.}}</option>
+            {{end}}
+        </select>
+        <label for="stats-year">Год для графика по месяцам</label>
+    </div>
+
+    <div class="filter-actions">
+        <button type="submit" class="btn btn-tonal">
+            <span class="icon" aria-hidden="true">filter_alt</span>
+            <span class="btn-label">Применить</span>
+        </button>
+        <a href="/stats" class="btn btn-text">Сбросить</a>
+    </div>
+
+</form>
+
+<!-- Параметры фильтра нужны JavaScript, чтобы собрать адрес JSON-эндпоинта.
+     data-* безопасны: значения приходят разобранными и нормализованными -->
+<div id="stats" class="stats-layout"
+     data-from="{{.Stats.From}}"
+     data-to="{{.Stats.To}}"
+     data-year="{{.Stats.Year}}">
+
+    <section class="card stats-card">
+        <h2 class="card-title">Траты по категориям</h2>
+        <p class="card-subtitle" id="chart-category-caption"></p>
+
+        <div class="chart-box" id="chart-category-box">
+            <canvas id="chart-category" role="img" aria-label="Круговая диаграмма трат по категориям"></canvas>
+        </div>
+
+        <p class="chart-empty" id="chart-category-empty" hidden>
+            За выбранный период трат нет — график пока пуст
+        </p>
+    </section>
+
+    <section class="card stats-card">
+        <h2 class="card-title">Траты по месяцам</h2>
+        <p class="card-subtitle" id="chart-month-caption"></p>
+
+        <div class="chart-box" id="chart-month-box">
+            <canvas id="chart-month" role="img" aria-label="Столбчатая диаграмма трат по месяцам"></canvas>
+        </div>
+
+        <p class="chart-empty" id="chart-month-empty" hidden>
+            В этом году трат не было — график пока пуст
+        </p>
+    </section>
+
+</div>
+
+<!-- Chart.js подключается с CDN: сборки фронтенда в проекте нет,
+     библиотека готовая и подключается одним тегом script -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"
+        integrity="sha384-NrKB+u6Ts6AtkIhwPixiKTzgSKNblyhlk0Sohlgar9UHUBzai/sgnNNWWd291xqt"
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"></script>
+<script src="/static/js/stats.js"></script>
+
+{{end}}

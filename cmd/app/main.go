@@ -41,6 +41,7 @@ func main() {
 	userRepo := repository.NewUserRepository(db)
 	sessionRepo := repository.NewSessionRepository(db)
 	resetRepo := repository.NewResetRepository(db)
+	statsRepo := repository.NewStatsRepository(db)
 
 	signer, err := security.NewSigner()
 	if err != nil {
@@ -68,6 +69,7 @@ func main() {
 	expensesTemplate := page("expense")
 	editTemplate := page("expense_edit")
 	deleteTemplate := page("expense_delete")
+	statsTemplate := page("stats")
 
 	login := handlers.Login(loginTemplate, userRepo, auth)
 	register := handlers.Register(registerTemplate, userRepo, auth)
@@ -103,6 +105,13 @@ func main() {
 	mux.HandleFunc("POST /expenses/{id}/edit", auth.Required(handlers.UpdateExpense(expenseRepo, categoryRepo)))
 	mux.HandleFunc("GET /expenses/{id}/delete", auth.Required(handlers.ConfirmDeleteExpense(deleteTemplate, expenseRepo)))
 	mux.HandleFunc("POST /expenses/{id}/delete", auth.Required(handlers.DeleteExpense(expenseRepo)))
+
+	// Статистика — страница с графиками и два JSON-эндпоинта, из которых
+	// страница подгружает данные через fetch. Оба под тем же middleware:
+	// чужие суммы получить нельзя.
+	mux.HandleFunc("GET /stats", auth.Required(handlers.StatsPage(statsTemplate)))
+	mux.HandleFunc("GET /api/stats/by-category", auth.Required(handlers.StatsByCategory(statsRepo)))
+	mux.HandleFunc("GET /api/stats/by-month", auth.Required(handlers.StatsByMonth(statsRepo)))
 
 	// Static files
 
